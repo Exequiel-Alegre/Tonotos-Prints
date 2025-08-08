@@ -1,0 +1,73 @@
+@use "../utilities/extends";
+@use "../utilities/mixins" as m;
+@use "../utilities/variables" as v;
+
+.btn-oculto {
+    @extend .btn-base;
+    @extend .btn-center-absolute;
+    opacity: 0;
+    padding: v.$spacing-sm v.$spacing-md;
+    @include m.button(v.$secondary-color, v.$white);
+}
+
+.btn-social {
+    @extend .btn-base;
+    @extend .btn-flex;
+    @extend .btn-hover-lift;
+    @include m.button;
+    @include m.flex(row, center, center);
+    color: v.$white;
+    transition: v.$transition-base;
+
+    &.whatsapp {
+        background-color: v.$whatsapp;
+        @include m.transition(background-color, transform);
+
+        &:hover {
+            background-color: darken(v.$whatsapp, 10%);
+        }
+    }
+
+    &.instagram {
+        background: v.$instagram-gradient;
+        @include m.transition(transform);
+    }
+
+    &.email {
+        background-color: v.$email;
+        @include m.transition(background-color, transform);
+
+        &:hover {
+            background-color: darken(v.$email, 10%);
+        }
+    }
+}
+
+.btn-comprar {
+    @extend .btn-base;
+    @extend .btn-theme;
+    @extend .btn-hover-scale;
+    @include m.button(v.$primary-color, v.$secondary-color);
+    @include m.transition(transform);
+    border-radius: v.$border-radius-md;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.btn-enviar {
+    @extend .btn-base;
+    @extend .btn-theme;
+    @include m.button(v.$primary-color, v.$secondary-color);
+    width: 100%;
+    padding: v.$spacing-sm;
+    border-radius: v.$border-radius-md;
+}
+
+@include m.responsive(mobile) {
+    .btn-social {
+        width: 100%;
+        padding: v.$spacing-sm;
+    }
+}

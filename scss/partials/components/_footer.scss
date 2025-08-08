@@ -1,0 +1,30 @@
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    border-radius: 15px;
+    margin: 10px 10px;
+    margin-top: auto;
+
+    .footer-link {
+        color: white;
+        margin: 0px 10px;
+        text-decoration: none;
+        position: relative;
+        transition: all 0.3s ease;
+
+        &:hover {
+            text-decoration: underline;
+            color: #12fadb;
+            padding-left: 10px;
+
+            &::before {
+                content: '→';
+                position: absolute;
+                left: -15px;
+                opacity: 1;
+            }
+        }
+    }
+}

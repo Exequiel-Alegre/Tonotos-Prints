@@ -1,0 +1,70 @@
+//botones
+.btn-base {
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-hover-lift {
+    &:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.btn-hover-scale {
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.btn-theme {
+    background-color: #12fadb;
+    color: #000;
+    font-weight: bold;
+
+    &:hover {
+        background-color: #0ed1b7;
+    }
+}
+
+.btn-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-center-absolute {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+//productos
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-base {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #333;
+}
+
+.grid-container {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}

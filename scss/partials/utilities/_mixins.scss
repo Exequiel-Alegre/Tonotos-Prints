@@ -1,0 +1,72 @@
+@mixin responsive($breakpoint) {
+    @if $breakpoint ==mobile {
+        @media (max-width: 576px) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==tablet {
+        @media (max-width: 768px) {
+            @content;
+        }
+    }
+
+    @if $breakpoint ==desktop {
+        @media (max-width: 992px) {
+            @content;
+        }
+    }
+}
+
+@mixin flex($direction: row, $justify: center, $align: center) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+@mixin grid($columns: 3, $gap: 20px) {
+    display: grid;
+    grid-template-columns: repeat($columns, 1fr);
+    gap: $gap;
+}
+
+@mixin shadow($level: 1) {
+    @if $level ==1 {
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    @else if $level ==2 {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @else if $level ==3 {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@mixin transition($properties...) {
+    $transitions: (
+    );
+
+@each $prop in $properties {
+    $transitions: append($transitions, $prop 0.3s ease, comma);
+}
+
+transition: $transitions;
+}
+
+@mixin button($bg-color: #12fadb, $text-color: #000) {
+    padding: 12px 24px;
+    background-color: $bg-color;
+    color: $text-color;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    @include transition(background-color, transform);
+
+    &:hover {
+        background-color: darken($bg-color, 10%);
+        transform: translateY(-2px);
+    }
+}

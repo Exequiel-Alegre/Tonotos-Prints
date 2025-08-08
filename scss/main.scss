@@ -1,0 +1,19 @@
+//utilities
+@use "./partials/utilities/extends";
+@use "./partials/utilities/mixins";
+@use "./partials/utilities/variables";
+
+//base
+@use "./partials/base/reset";
+@use "./partials/base/tipografias";
+
+//components
+@use "./partials/components/principal";
+@use "./partials/components/footer";
+@use "./partials/components/navbar";
+@use "./partials/components/buttons";
+@use "./partials/components/textos";
+@use "./partials/components/productos";
+@use "./partials/components/contactos";
+@use "./partials/components/faq";
+@use "./partials/components/acercade";
